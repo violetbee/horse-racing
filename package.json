@@ -1,0 +1,49 @@
+{
+  "name": "insider-one-horse-racing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive horse racing game built with Vue 3, Pinia and TypeScript.",
+  "scripts": {
+    "dev": "vite",
+    "build": "run-p type-check \"build-only {@}\" --",
+    "preview": "vite preview",
+    "build-only": "vite build",
+    "type-check": "vue-tsc --build",
+    "test:unit": "vitest",
+    "test:unit:run": "vitest run",
+    "test:e2e": "playwright test --project=e2e",
+    "test:e2e:install": "playwright install --with-deps",
+    "test:visual": "playwright test --project=visual",
+    "test:visual:update": "playwright test --project=visual --update-snapshots",
+    "lint": "eslint . --fix",
+    "lint:check": "eslint . --max-warnings 0",
+    "format": "prettier --write src/ tests/",
+    "verify": "run-s lint:check type-check test:unit:run build-only"
+  },
+  "dependencies": {
+    "pinia": "^2.3.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@pinia/testing": "^0.1.7",
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.1",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/eslint-config-prettier": "^10.1.0",
+    "@vue/eslint-config-typescript": "^14.1.4",
+    "@vue/test-utils": "^2.4.6",
+    "@vue/tsconfig": "^0.7.0",
+    "eslint": "^9.16.0",
+    "eslint-plugin-playwright": "^2.1.0",
+    "eslint-plugin-vue": "^9.32.0",
+    "happy-dom": "^15.11.7",
+    "npm-run-all2": "^7.0.1",
+    "prettier": "^3.4.1",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.1",
+    "vite-plugin-vue-devtools": "^7.6.7",
+    "vitest": "^2.1.6",
+    "vue-tsc": "^2.1.10"
+  }
+}
